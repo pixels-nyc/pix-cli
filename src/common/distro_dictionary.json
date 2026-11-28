@@ -1,0 +1,970 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PiX OS Distro-Agnostic Capability & Package Translation Dictionary",
+ "version": "1.0.0",
+ "tools": {
+  "git": {
+   "tier": "tier_0_core",
+   "binary_name": "git",
+   "packages": {
+    "arch": "git",
+    "debian": "git",
+    "ubuntu": "git",
+    "fedora": "git",
+    "alpine": "git",
+    "darwin": "git",
+    "freebsd": "git",
+    "openbsd": "git",
+    "smartos": "git"
+   }
+  },
+  "tmux": {
+   "tier": "tier_0_core",
+   "binary_name": "tmux",
+   "packages": {
+    "arch": "tmux",
+    "debian": "tmux",
+    "ubuntu": "tmux",
+    "fedora": "tmux",
+    "alpine": "tmux",
+    "darwin": "tmux",
+    "freebsd": "tmux",
+    "openbsd": "tmux",
+    "smartos": "tmux"
+   }
+  },
+  "python3": {
+   "tier": "tier_0_core",
+   "binary_name": "python3",
+   "packages": {
+    "arch": "python",
+    "debian": "python3",
+    "ubuntu": "python3",
+    "fedora": "python3",
+    "alpine": "python3",
+    "darwin": "python3",
+    "freebsd": "python3",
+    "openbsd": "python3",
+    "smartos": "python3"
+   }
+  },
+  "curl": {
+   "tier": "tier_0_core",
+   "binary_name": "curl",
+   "packages": {
+    "arch": "curl",
+    "debian": "curl",
+    "ubuntu": "curl",
+    "fedora": "curl",
+    "alpine": "curl",
+    "darwin": "curl",
+    "freebsd": "curl",
+    "openbsd": "curl",
+    "smartos": "curl"
+   }
+  },
+  "fzf": {
+   "tier": "tier_1_agent",
+   "binary_name": "fzf",
+   "packages": {
+    "arch": "fzf",
+    "debian": "fzf",
+    "ubuntu": "fzf",
+    "fedora": "fzf",
+    "alpine": "fzf",
+    "darwin": "fzf",
+    "freebsd": "fzf",
+    "openbsd": "fzf",
+    "smartos": "fzf"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/junegunn/fzf/releases/download/v0.55.0/fzf-0.55.0-linux_amd64.tar.gz",
+    "aarch64": "https://github.com/junegunn/fzf/releases/download/v0.55.0/fzf-0.55.0-linux_arm64.tar.gz"
+   }
+  },
+  "ripgrep": {
+   "tier": "tier_1_agent",
+   "binary_name": "rg",
+   "packages": {
+    "arch": "ripgrep",
+    "debian": "ripgrep",
+    "ubuntu": "ripgrep",
+    "fedora": "ripgrep",
+    "alpine": "ripgrep",
+    "darwin": "ripgrep",
+    "freebsd": "ripgrep",
+    "openbsd": "ripgrep",
+    "smartos": "ripgrep"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
+    "aarch64": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-aarch64-unknown-linux-musl.tar.gz"
+   }
+  },
+  "jujutsu": {
+   "tier": "tier_0_core",
+   "binary_name": "jj",
+   "packages": {
+    "arch": "jujutsu",
+    "fedora": "jj-cli",
+    "darwin": "jj"
+   },
+   "package_notes": {
+    "arch": "official extra repo (verified: jujutsu 0.44.0-2)",
+    "fedora": "unofficial COPR (aldantanneo/jj-vcs): enable repo first",
+    "debian": "no verified native package; use the musl static fallback (needs git >= 2.41)",
+    "ubuntu": "no verified native package; use the musl static fallback (needs git >= 2.41)",
+    "alpine": "no verified native package; use the musl static fallback"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/jj-vcs/jj/releases/download/v0.46.0/jj-v0.46.0-x86_64-unknown-linux-musl.tar.gz",
+    "aarch64": "https://github.com/jj-vcs/jj/releases/download/v0.46.0/jj-v0.46.0-aarch64-unknown-linux-musl.tar.gz"
+   }
+  },
+  "fd": {
+   "tier": "tier_1_agent",
+   "binary_name": "fd",
+   "packages": {
+    "arch": "fd",
+    "debian": "fd-find",
+    "ubuntu": "fd-find",
+    "fedora": "fd-find",
+    "alpine": "fd",
+    "darwin": "fd"
+   },
+   "binary_aliases": {
+    "debian": "fdfind",
+    "ubuntu": "fdfind",
+    "fedora": "fdfind"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/sharkdp/fd/releases/download/v10.2.0/fd-v10.2.0-x86_64-unknown-linux-musl.tar.gz",
+    "aarch64": "https://github.com/sharkdp/fd/releases/download/v10.2.0/fd-v10.2.0-aarch64-unknown-linux-musl.tar.gz"
+   }
+  },
+  "bat": {
+   "tier": "tier_1_agent",
+   "binary_name": "bat",
+   "packages": {
+    "arch": "bat",
+    "debian": "bat",
+    "ubuntu": "bat",
+    "fedora": "bat",
+    "alpine": "bat",
+    "darwin": "bat"
+   },
+   "binary_aliases": {
+    "debian": "batcat",
+    "ubuntu": "batcat"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/sharkdp/bat/releases/download/v0.24.0/bat-v0.24.0-x86_64-unknown-linux-musl.tar.gz",
+    "aarch64": "https://github.com/sharkdp/bat/releases/download/v0.24.0/bat-v0.24.0-aarch64-unknown-linux-musl.tar.gz"
+   }
+  },
+  "jq": {
+   "tier": "tier_1_agent",
+   "binary_name": "jq",
+   "packages": {
+    "arch": "jq",
+    "debian": "jq",
+    "ubuntu": "jq",
+    "fedora": "jq",
+    "alpine": "jq",
+    "darwin": "jq"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64",
+    "aarch64": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-arm64"
+   }
+  },
+  "sqlite3": {
+   "tier": "tier_1_agent",
+   "binary_name": "sqlite3",
+   "packages": {
+    "arch": "sqlite",
+    "debian": "sqlite3",
+    "ubuntu": "sqlite3",
+    "fedora": "sqlite",
+    "alpine": "sqlite",
+    "darwin": "sqlite3"
+   }
+  },
+  "mosh": {
+   "tier": "tier_1_agent",
+   "binary_name": "mosh",
+   "packages": {
+    "arch": "mosh",
+    "debian": "mosh",
+    "ubuntu": "mosh",
+    "fedora": "mosh",
+    "alpine": "mosh",
+    "darwin": "mosh"
+   }
+  },
+  "yazi": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "yazi",
+   "packages": {
+    "arch": "yazi",
+    "alpine": "yazi",
+    "darwin": "yazi"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/sxyazi/yazi/releases/download/v0.3.3/yazi-x86_64-unknown-linux-musl.zip",
+    "aarch64": "https://github.com/sxyazi/yazi/releases/download/v0.3.3/yazi-aarch64-unknown-linux-musl.zip"
+   }
+  },
+  "waypipe": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "waypipe",
+   "packages": {
+    "arch": "waypipe",
+    "debian": "waypipe",
+    "ubuntu": "waypipe",
+    "fedora": "waypipe",
+    "alpine": "waypipe",
+    "darwin": null
+   }
+  },
+  "screen": {
+   "tier": "tier_1_agent",
+   "binary_name": "screen",
+   "packages": {
+    "arch": "screen",
+    "debian": "screen",
+    "ubuntu": "screen",
+    "fedora": "screen",
+    "alpine": "screen",
+    "darwin": "screen"
+   }
+  },
+  "brightnessctl": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "brightnessctl",
+   "packages": {
+    "arch": "brightnessctl",
+    "debian": "brightnessctl",
+    "ubuntu": "brightnessctl",
+    "fedora": "brightnessctl",
+    "alpine": "brightnessctl",
+    "darwin": null
+   }
+  },
+  "lazygit": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "lazygit",
+   "packages": {
+    "arch": "lazygit",
+    "debian": "lazygit",
+    "ubuntu": "lazygit",
+    "fedora": "lazygit",
+    "alpine": "lazygit",
+    "darwin": "lazygit"
+   },
+   "static_fallback": {
+    "x86_64": "https://github.com/jesseduffield/lazygit/releases/download/v0.44.1/lazygit_0.44.1_Linux_x86_64.tar.gz",
+    "aarch64": "https://github.com/jesseduffield/lazygit/releases/download/v0.44.1/lazygit_0.44.1_Linux_arm64.tar.gz"
+   }
+  },
+  "btop": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "btop",
+   "packages": {
+    "arch": "btop",
+    "debian": "btop",
+    "ubuntu": "btop",
+    "fedora": "btop",
+    "alpine": "btop",
+    "darwin": "btop"
+   }
+  },
+  "fastfetch": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "fastfetch",
+   "packages": {
+    "arch": "fastfetch",
+    "debian": "fastfetch",
+    "ubuntu": "fastfetch",
+    "fedora": "fastfetch",
+    "alpine": "fastfetch",
+    "darwin": "fastfetch"
+   }
+  },
+  "greetd": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "greetd",
+   "packages": {
+    "arch": "greetd",
+    "debian": "greetd",
+    "ubuntu": "greetd",
+    "fedora": "greetd",
+    "alpine": "greetd",
+    "darwin": null
+   }
+  },
+  "tuigreet": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "tuigreet",
+   "packages": {
+    "arch": "greetd-tuigreet",
+    "debian": "greetd-tuigreet",
+    "ubuntu": "greetd-tuigreet",
+    "fedora": "greetd-tuigreet",
+    "alpine": "tuigreet",
+    "darwin": null
+   }
+  },
+  "lightdm": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "lightdm",
+   "packages": {
+    "arch": "lightdm",
+    "debian": "lightdm",
+    "ubuntu": "lightdm",
+    "fedora": "lightdm",
+    "alpine": "lightdm",
+    "darwin": null
+   }
+  },
+  "ly": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "ly",
+   "packages": {
+    "arch": "ly",
+    "debian": "ly",
+    "ubuntu": "ly",
+    "fedora": "ly",
+    "alpine": "ly",
+    "darwin": null
+   }
+  },
+  "sddm": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "sddm",
+   "packages": {
+    "arch": "sddm",
+    "debian": "sddm",
+    "ubuntu": "sddm",
+    "fedora": "sddm",
+    "alpine": "sddm",
+    "darwin": null
+   }
+  },
+  "i3": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "i3",
+   "packages": {
+    "arch": "i3-wm",
+    "debian": "i3-wm",
+    "ubuntu": "i3-wm",
+    "fedora": "i3",
+    "alpine": "i3wm",
+    "darwin": null
+   }
+  },
+  "awesome": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "awesome",
+   "packages": {
+    "arch": "awesome",
+    "debian": "awesome",
+    "ubuntu": "awesome",
+    "fedora": "awesome",
+    "alpine": "awesome",
+    "darwin": null
+   }
+  },
+  "sway": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "sway",
+   "packages": {
+    "arch": "sway",
+    "debian": "sway",
+    "ubuntu": "sway",
+    "fedora": "sway",
+    "alpine": "sway",
+    "darwin": null
+   }
+  },
+  "rofi": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "rofi",
+   "packages": {
+    "arch": "rofi",
+    "debian": "rofi",
+    "ubuntu": "rofi",
+    "fedora": "rofi",
+    "alpine": "rofi",
+    "darwin": null
+   }
+  },
+  "dunst": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "dunst",
+   "packages": {
+    "arch": "dunst",
+    "debian": "dunst",
+    "ubuntu": "dunst",
+    "fedora": "dunst",
+    "alpine": "dunst",
+    "darwin": null
+   }
+  },
+  "plasma": {
+   "tier": "tier_2_enhancement",
+   "binary_name": "plasmashell",
+   "packages": {
+    "arch": "plasma-desktop",
+    "debian": "kde-plasma-desktop",
+    "ubuntu": "kde-plasma-desktop",
+    "fedora": "plasma-desktop",
+    "alpine": "plasma-desktop",
+    "darwin": null
+   }
+  },
+  "waybar": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "waybar",
+   "packages": {
+    "arch": "waybar",
+    "debian": "waybar",
+    "ubuntu": "waybar",
+    "fedora": "waybar",
+    "alpine": "waybar",
+    "darwin": null
+   }
+  },
+  "foot": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "foot",
+   "packages": {
+    "arch": "foot",
+    "debian": "foot",
+    "ubuntu": "foot",
+    "fedora": "foot",
+    "alpine": "foot",
+    "darwin": null
+   }
+  },
+  "grim": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "grim",
+   "packages": {
+    "arch": "grim",
+    "debian": "grim",
+    "ubuntu": "grim",
+    "fedora": "grim",
+    "alpine": "grim",
+    "darwin": null
+   }
+  },
+  "swaync": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "swaync",
+   "packages": {
+    "arch": "swaync",
+    "debian": "swaync",
+    "ubuntu": "swaync",
+    "fedora": "swaync",
+    "alpine": "swaync",
+    "darwin": null
+   }
+  },
+  "wl-clipboard": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "wl-copy",
+   "packages": {
+    "arch": "wl-clipboard",
+    "debian": "wl-clipboard",
+    "ubuntu": "wl-clipboard",
+    "fedora": "wl-clipboard",
+    "alpine": "wl-clipboard",
+    "darwin": null
+   }
+  },
+  "wayvnc": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "wayvnc",
+   "packages": {
+    "arch": "wayvnc",
+    "debian": "wayvnc",
+    "ubuntu": "wayvnc",
+    "fedora": "wayvnc",
+    "alpine": "wayvnc",
+    "darwin": null
+   }
+  },
+  "wlvncc": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "wlvncc",
+   "packages": {
+    "arch": "wlvncc",
+    "debian": "wlvncc",
+    "ubuntu": "wlvncc",
+    "fedora": "wlvncc",
+    "alpine": "wlvncc",
+    "darwin": null
+   },
+   "notes": "Wayland-native VNC client used for Sidecar and atop headless slot viewers"
+  },
+  "seatd": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "seatd",
+   "packages": {
+    "arch": "seatd",
+    "debian": "seatd",
+    "ubuntu": "seatd",
+    "fedora": "seatd",
+    "alpine": "seatd",
+    "darwin": null
+   },
+   "notes": "provides libseat.so.1 for the nori compositor; bare-metal seats also need the seatd service, headless slots only need the library"
+  },
+  "python-cairo": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "import_name": "cairo",
+   "packages": {
+    "arch": "python-cairo",
+    "debian": "python3-cairo",
+    "ubuntu": "python3-cairo",
+    "fedora": "python3-cairo",
+    "alpine": "py3-cairo",
+    "darwin": null
+   }
+  },
+  "python-gobject": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "import_name": "gi",
+   "packages": {
+    "arch": "python-gobject",
+    "debian": "python3-gi",
+    "ubuntu": "python3-gi",
+    "fedora": "python3-gobject",
+    "alpine": "py3-gobject3",
+    "darwin": null
+   }
+  },
+  "gtk4": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "packages": {
+    "arch": "gtk4",
+    "debian": "libgtk-4-1",
+    "ubuntu": "libgtk-4-1",
+    "fedora": "gtk4",
+    "alpine": "gtk4.0",
+    "darwin": null
+   }
+  },
+  "gtk4-layer-shell": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "packages": {
+    "arch": "gtk4-layer-shell",
+    "debian": "libgtk4-layer-shell0",
+    "ubuntu": "libgtk4-layer-shell0",
+    "fedora": "gtk4-layer-shell",
+    "alpine": "gtk4-layer-shell",
+    "darwin": null
+   }
+  },
+  "libadwaita": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "packages": {
+    "arch": "libadwaita",
+    "debian": "libadwaita-1-0",
+    "ubuntu": "libadwaita-1-0",
+    "fedora": "libadwaita",
+    "alpine": "libadwaita",
+    "darwin": null
+   }
+  },
+  "python-pillow": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "import_name": "PIL",
+   "packages": {
+    "arch": "python-pillow",
+    "debian": "python3-pil",
+    "ubuntu": "python3-pil",
+    "fedora": "python3-pillow",
+    "alpine": "py3-pillow",
+    "darwin": null
+   }
+  },
+  "libinput-tools": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "libinput",
+   "packages": {
+    "arch": "libinput-tools",
+    "debian": "libinput-tools",
+    "ubuntu": "libinput-tools",
+    "fedora": "libinput-utils",
+    "alpine": "libinput",
+    "darwin": null
+   }
+  },
+  "python-evdev": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": null,
+   "import_name": "evdev",
+   "packages": {
+    "arch": "python-evdev",
+    "debian": "python3-evdev",
+    "ubuntu": "python3-evdev",
+    "fedora": "python3-evdev",
+    "alpine": "py3-evdev",
+    "darwin": null
+   }
+  },
+  "nvim": {
+   "tier": "tier_1_agent",
+   "binary_name": "nvim",
+   "packages": {
+    "arch": "neovim",
+    "debian": "neovim",
+    "ubuntu": "neovim",
+    "fedora": "neovim",
+    "alpine": "neovim",
+    "darwin": "neovim"
+   }
+  },
+  "helix": {
+   "tier": "tier_1_agent",
+   "binary_name": "hx",
+   "packages": {
+    "arch": "helix",
+    "debian": "helix",
+    "ubuntu": "helix",
+    "fedora": "helix",
+    "alpine": "helix",
+    "darwin": "helix"
+   }
+  },
+  "make": {
+   "tier": "tier_1_agent",
+   "binary_name": "make",
+   "packages": {
+    "arch": "make",
+    "debian": "make",
+    "ubuntu": "make",
+    "fedora": "make",
+    "alpine": "make",
+    "darwin": "make"
+   }
+  },
+  "cargo": {
+   "tier": "tier_1_agent",
+   "binary_name": "cargo",
+   "packages": {
+    "arch": "rust",
+    "debian": "cargo",
+    "ubuntu": "cargo",
+    "fedora": "cargo",
+    "alpine": "cargo",
+    "darwin": "rust"
+   }
+  },
+  "go": {
+   "tier": "tier_1_agent",
+   "binary_name": "go",
+   "packages": {
+    "arch": "go",
+    "debian": "golang-go",
+    "ubuntu": "golang-go",
+    "fedora": "golang",
+    "alpine": "go",
+    "darwin": "go"
+   }
+  },
+  "node": {
+   "tier": "tier_1_agent",
+   "binary_name": "node",
+   "packages": {
+    "arch": "nodejs",
+    "debian": "nodejs",
+    "ubuntu": "nodejs",
+    "fedora": "nodejs",
+    "alpine": "nodejs",
+    "darwin": "node"
+   }
+  },
+  "bwrap": {
+   "tier": "tier_1_agent",
+   "binary_name": "bwrap",
+   "packages": {
+    "arch": "bubblewrap",
+    "debian": "bubblewrap",
+    "ubuntu": "bubblewrap",
+    "fedora": "bubblewrap",
+    "alpine": "bubblewrap",
+    "darwin": null
+   }
+  },
+  "systemd-run": {
+   "tier": "tier_0_core",
+   "binary_name": "systemd-run",
+   "packages": {
+    "arch": "systemd",
+    "debian": "systemd",
+    "ubuntu": "systemd",
+    "fedora": "systemd",
+    "alpine": null,
+    "darwin": null
+   }
+  },
+  "reptyr": {
+   "tier": "tier_1_agent",
+   "binary_name": "reptyr",
+   "packages": {
+    "arch": "reptyr",
+    "debian": "reptyr",
+    "ubuntu": "reptyr",
+    "fedora": "reptyr",
+    "alpine": "reptyr",
+    "darwin": null
+   },
+   "notes": "mobility mesh minimum posture (stage b/D3): after install, grant file caps via `sudo setcap cap_sys_ptrace+eip $(command -v reptyr)` so adoption works under Yama ptrace_scope=1 without weakening host policy. Adoption gate (magic/mobility.check_ptrace_capability) verifies at attach time and refuses loudly otherwise."
+  },
+  "alacritty": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "alacritty",
+   "packages": {
+    "arch": "alacritty",
+    "debian": "alacritty",
+    "ubuntu": "alacritty",
+    "fedora": "alacritty",
+    "alpine": "alacritty",
+    "darwin": null
+   }
+  },
+  "fuzzel": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "fuzzel",
+   "packages": {
+    "arch": "fuzzel",
+    "debian": "fuzzel",
+    "ubuntu": "fuzzel",
+    "fedora": "fuzzel",
+    "alpine": "fuzzel",
+    "darwin": null
+   }
+  },
+  "ghostty": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "ghostty",
+   "packages": {
+    "arch": "ghostty",
+    "debian": null,
+    "ubuntu": null,
+    "fedora": null,
+    "alpine": null,
+    "darwin": "ghostty"
+   }
+  },
+  "mako": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "mako",
+   "packages": {
+    "arch": "mako",
+    "debian": "mako",
+    "ubuntu": "mako",
+    "fedora": "mako",
+    "alpine": "mako",
+    "darwin": null
+   }
+  },
+  "niri": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "niri",
+   "packages": {
+    "arch": "niri",
+    "debian": null,
+    "ubuntu": null,
+    "fedora": "niri",
+    "alpine": null,
+    "darwin": null
+   },
+   "notes": "Debian/Ubuntu/Alpine: build from source (github.com/YaLTeR/niri) or use the prebuilt binary; Fedora: COPR atim/niri."
+  },
+  "nori": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "nori",
+   "packages": {
+    "arch": "nori-bin",
+    "debian": null,
+    "ubuntu": null,
+    "fedora": null,
+    "alpine": null,
+    "darwin": null
+   },
+   "notes": "PiX OS vendored Niri fork: prebuilt binary from github.com/pixos-org/nori or local cargo build."
+  },
+  "pipewire": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "pipewire",
+   "packages": {
+    "arch": "pipewire",
+    "debian": "pipewire",
+    "ubuntu": "pipewire",
+    "fedora": "pipewire",
+    "alpine": "pipewire",
+    "darwin": null
+   }
+  },
+  "pipewire-pulse": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "pipewire-pulse",
+   "packages": {
+    "arch": "pipewire-pulse",
+    "debian": "pipewire-pulse",
+    "ubuntu": "pipewire-pulse",
+    "fedora": "pipewire-pulse",
+    "alpine": "pipewire-pulse",
+    "darwin": null
+   }
+  },
+  "slurp": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "slurp",
+   "packages": {
+    "arch": "slurp",
+    "debian": "slurp",
+    "ubuntu": "slurp",
+    "fedora": "slurp",
+    "alpine": "slurp",
+    "darwin": null
+   }
+  },
+  "wireplumber": {
+   "tier": "tier_2_server_graphical",
+   "binary_name": "wireplumber",
+   "packages": {
+    "arch": "wireplumber",
+    "debian": "wireplumber",
+    "ubuntu": "wireplumber",
+    "fedora": "wireplumber",
+    "alpine": "wireplumber",
+    "darwin": null
+   }
+  }
+ },
+ "profiles": {
+  "server_graphical": {
+   "description": "Headless server node with persistent nori slots and remote-viewable surface deck (verified on bl/zb 2026-10-22)",
+   "tools": [
+    "greetd",
+    "tuigreet",
+    "niri",
+    "waybar",
+    "foot",
+    "grim",
+    "swaync",
+    "wl-clipboard",
+    "wayvnc",
+    "seatd",
+    "python-cairo",
+    "python-gobject",
+    "gtk4",
+    "gtk4-layer-shell",
+    "libadwaita",
+    "python-pillow"
+   ],
+   "deck_surfaces": [
+    "topbar",
+    "glasses-dock",
+    "pocket",
+    "sidebar"
+   ]
+  }
+ },
+ "operations": {
+  "package_manager": {
+   "arch": {
+    "install": "pacman -S",
+    "update": "pacman -Sy",
+    "remove": "pacman -R"
+   },
+   "debian": {
+    "install": "apt-get install -y",
+    "update": "apt-get update",
+    "remove": "apt-get remove -y"
+   },
+   "ubuntu": {
+    "install": "apt-get install -y",
+    "update": "apt-get update",
+    "remove": "apt-get remove -y"
+   },
+   "fedora": {
+    "install": "dnf install -y",
+    "update": "dnf check-update",
+    "remove": "dnf remove -y"
+   },
+   "alpine": {
+    "install": "apk add",
+    "update": "apk update",
+    "remove": "apk del"
+   },
+   "freebsd": {
+    "install": "pkg install -y",
+    "update": "pkg update",
+    "remove": "pkg delete -y"
+   },
+   "openbsd": {
+    "install": "pkg_add",
+    "update": "pkg_add -u",
+    "remove": "pkg_delete"
+   },
+   "smartos": {
+    "install": "pkgin -y install",
+    "update": "pkgin update",
+    "remove": "pkgin -y remove"
+   }
+  },
+  "snapshot_rollback": {
+   "btrfs": {
+    "create": "btrfs subvolume snapshot",
+    "list": "btrfs subvolume list"
+   },
+   "freebsd": {
+    "create": "bectl create",
+    "activate": "bectl activate",
+    "list": "bectl list"
+   },
+   "openbsd": {
+    "create": "dump -0 -f",
+    "restore": "restore -rf"
+   },
+   "smartos": {
+    "create": "zfs snapshot",
+    "rollback": "zfs rollback",
+    "list": "zfs list -t snapshot"
+   }
+  },
+  "sandbox_isolation": {
+   "linux": [
+    "cgroups_v2",
+    "namespaces",
+    "landlock",
+    "seccomp"
+   ],
+   "freebsd": [
+    "jail",
+    "capsicum",
+    "mac"
+   ],
+   "openbsd": [
+    "pledge",
+    "unveil"
+   ],
+   "smartos": [
+    "zones",
+    "privileges"
+   ]
+  }
+ }
+}

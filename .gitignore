@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.sqlite
+*.log
+
+# Local pix state / secrets — never commit
+.env
+.env.*
+pix.local.json
+keys.json
+auth.json
+.config/pix/
+nodes.json
+*-usage.json
+*.pem
+*.key
+id_*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+.vscode/
+.idea/
+*.swp
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/

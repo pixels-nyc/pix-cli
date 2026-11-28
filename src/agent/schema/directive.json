@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PiX OS Agent Self-Steering Directive Envelope",
+  "description": "Structured directive envelope for agent self-steering without raw keystroke injection ([WO-AUTO-010]).",
+  "type": "object",
+  "required": [
+    "nonce",
+    "timestamp",
+    "issuer",
+    "target",
+    "verb",
+    "reason",
+    "depth"
+  ],
+  "properties": {
+    "nonce": {
+      "type": "string",
+      "description": "Unique UUIDv4 identifier for deduplication and provenance tracking."
+    },
+    "timestamp": {
+      "type": "number",
+      "description": "Epoch timestamp in seconds when the directive was emitted."
+    },
+    "issuer": {
+      "type": "string",
+      "description": "Originating agent, conversation, or session (e.g. 'agent:<conv_id>', 'pty:<name>')."
+    },
+    "target": {
+      "type": "string",
+      "description": "Unified target grammar address: 'kitty:<id>', 'agent:<conv>', 'pty:<name>', 'tmux:<sock>/<sess>', 'remote:<host>/<session>'."
+    },
+    "verb": {
+      "type": "string",
+      "enum": [
+        "cue-peer",
+        "yield-turn",
+        "handoff",
+        "request-approval",
+        "escalate",
+        "restore"
+      ],
+      "description": "Action verb defining the intent of the directive."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Mandatory explanation of why this directive was issued."
+    },
+    "payload": {
+      "type": "string",
+      "description": "Prompt text or task payload to be delivered. Required for cue-peer, handoff, request-approval, and escalate."
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Hop count depth to prevent runaway cascading trigger chains (max 3)."
+    },
+    "parent_nonce": {
+      "type": "string",
+      "description": "UUID of the preceding directive envelope in the chain (for cycle detection)."
+    },
+    "root_nonce": {
+      "type": "string",
+      "description": "UUID of the root initiating directive in the chain."
+    },
+    "extra": {
+      "type": "object",
+      "description": "Optional arbitrary metadata dictionary."
+    }
+  },
+  "additionalProperties": false
+}

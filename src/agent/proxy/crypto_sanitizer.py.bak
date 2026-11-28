@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""
+PiX OS Muse Crypto Proxy
+Transparently intercepts requests to api.meta.ai and scrubs foreign reasoning
+'encrypted_content' ciphertexts that cause HTTP 400 signature rejections
+when resuming sessions across different user accounts.
+"""
+
+import sys
+import json
+import logging
+import argparse
+import urllib.request
+import urllib.error
+from http.server import HTTPServer, BaseHTTPRequestHandler
+from socketserver import ThreadingMixIn
+
+TARGET_HOST = "https://api.meta.ai"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)]
+)
+
+class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
+    daemon_threads = True
+
+class MuseProxyHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        # Override BaseHTTPRequestHandler default stderr logging
+        pass
+
+    def do_GET(self):
+        if self.path in ("/health", "/v1/health"):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"status": "ok", "service": "muse-crypto-proxy"}\n')
+            return
+        self.proxy_request("GET")
+
+    def do_POST(self):
+        self.proxy_request("POST")
+
+    def proxy_request(self, method):
+        content_length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(content_length) if content_length > 0 else b""
+
+        content_type = self.headers.get("Content-Type", "")
+        if "application/json" in content_type and body:
+            try:
+                data = json.loads(body.decode("utf-8"))
+                stripped_count = 0
+
+                def sanitize(obj):
+                    nonlocal stripped_count
+                    if isinstance(obj, dict):
+                        res = {}
+                        for k, v in obj.items():
+                            if k == "encrypted_content":
+                                stripped_count += 1
+                                continue
+                            res[k] = sanitize(v)
+                        return res
+                    elif isinstance(obj, list):
+                        new_list = []
+                        for item in obj:
+                            if isinstance(item, dict):
+                                if item.get("type") == "reasoning" or "encrypted_content" in item:
+                                    stripped_count += 1
+                                    continue
+                            new_list.append(sanitize(item))
+                        return new_list
+                    return obj
+
+                sanitized = sanitize(data)
+                if stripped_count > 0:
+                    logging.info(f"Sanitized {stripped_count} foreign reasoning tokens for {method} {self.path}")
+                    body = json.dumps(sanitized).encode("utf-8")
+            except Exception as e:
+                logging.warning(f"JSON sanitize exception: {e}")
+
+        target_url = f"{TARGET_HOST}{self.path}"
+        headers = {}
+        for k, v in self.headers.items():
+            if k.lower() in ("host", "content-length"):
+                continue
+            headers[k] = v
+        headers["Host"] = "api.meta.ai"
+        headers["Content-Length"] = str(len(body))
+
+        req = urllib.request.Request(
+            target_url,
+            data=body if method == "POST" else None,
+            headers=headers,
+            method=method
+        )
+        try:
+            with urllib.request.urlopen(req) as resp:
+                self.send_response(resp.status)
+                for hk, hv in resp.getheaders():
+                    if hk.lower() in ("transfer-encoding", "connection"):
+                        continue
+                    self.send_header(hk, hv)
+                self.end_headers()
+
+                try:
+                    while True:
+                        chunk = resp.read(8192)
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    # Client went away mid-stream (curl abort, dropped
+                    # agent run). Nothing to report upstream-side; one
+                    # line at INFO and the request ends here.
+                    logging.info(f"Client disconnected during relay for {self.path}")
+                    return
+        except urllib.error.HTTPError as e:
+            logging.warning(f"Upstream HTTPError {e.code} for {self.path}: {e.reason}")
+            err_body = e.read()
+            self.send_response(e.code)
+            for hk, hv in e.headers.items():
+                if hk.lower() in ("transfer-encoding", "connection"):
+                    continue
+                self.send_header(hk, hv)
+            self.end_headers()
+            self.wfile.write(err_body)
+            self.wfile.flush()
+        except Exception as e:
+            logging.error(f"Upstream forwarding error for {self.path}: {e}")
+            self.send_response(502)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": "proxy_forwarding_failed", "detail": str(e)}).encode())
+
+def main():
+    parser = argparse.ArgumentParser(description="PiX OS Muse Crypto Proxy")
+    parser.add_argument("--port", type=int, default=18765, help="Port to bind (default: 18765)")
+    parser.add_argument("--host", default="127.0.0.1", help="Host to bind (default: 127.0.0.1)")
+    args, _ = parser.parse_known_args()
+
+    server = ThreadingHTTPServer((args.host, args.port), MuseProxyHandler)
+    logging.info(f"Muse Crypto Proxy active on http://{args.host}:{args.port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        logging.info("Shutting down Muse Crypto Proxy...")
+        server.shutdown()
+
+if __name__ == "__main__":
+    main()
