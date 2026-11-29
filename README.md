@@ -1,9 +1,9 @@
 # pix — open-core CLI
 
-Accounts-first API key store, fleet remote runner, `drive` sync,
-`dev` hub, and the `trix` terminal navigator — extracted as a clean,
-standalone public package from the PiX OS monorepo (no monorepo
-history, no private control-plane code).
+One key store, many harnesses. `pix` keeps every AI provider key behind
+named accounts and injects the right one per launch — plus a fleet remote
+mesh, tailnet `drive` sync, `dev` offload hub, and the `trix` terminal
+navigator. Built for [PiX OS](https://pixos.dev), usable anywhere.
 
 ## Quickstart
 
@@ -61,6 +61,4 @@ src/
 
 ## License
 
-AGPL-3.0 (placeholder — see [LICENSE](LICENSE)). Swap to MIT/Apache-2.0
-before pushing if you prefer; the choice is recorded in
-[EXPORT_AUDIT.md](EXPORT_AUDIT.md).
+GNU Affero General Public License v3.0 — see [LICENSE](LICENSE).
